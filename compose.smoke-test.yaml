@@ -1,0 +1,30 @@
+# Evaluates the NixOS config inside a container to catch errors
+# (unknown options, type errors, conflicts) without a NixOS machine.
+#
+# Run:  docker compose -f compose.smoke-test.yaml run --rm smoke-test
+
+services:
+  smoke-test:
+    image: nixos/nix
+    volumes:
+      - ./:/src:ro
+      - nix-cache:/root/.cache/nix   # keeps the downloaded nixpkgs between runs
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /work
+        cp -r /src/configuration.nix /src/modules /work/
+        # Use the real hardware config if present, otherwise a fake one.
+        if [ -f /src/hardware-configuration.nix ]; then
+          cp /src/hardware-configuration.nix /work/
+        else
+          cp /src/tests/hardware-stub.nix /work/hardware-configuration.nix
+        fi
+        nix-instantiate '<nixpkgs/nixos>' -A system \
+          -I nixos-config=/work/configuration.nix \
+          -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-26.11.tar.gz
+        echo "Smoke test passed: configuration evaluates."
+
+volumes:
+  nix-cache:
