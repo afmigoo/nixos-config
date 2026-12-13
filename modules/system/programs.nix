@@ -1,5 +1,6 @@
 { pkgs, ... }:
 
+# Installed for every user.
 {
   programs.firefox = {
     enable = true;
@@ -18,5 +19,9 @@
 
   environment.systemPackages = with pkgs; [
     htop
+    opencode
+    opentofu
+    sops
+    yt-dlp
   ];
 }

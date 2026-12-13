@@ -1,6 +1,5 @@
-{ pkgs, ... }:
-
-let
+# Base settings for user accounts. Use with `//` and add to them.
+rec {
   # Regular user: no sudo.
   regular = {
     isNormalUser = true;
@@ -10,15 +9,6 @@ let
 
   # Admin user: regular + sudo and network management.
   admin = regular // {
-    extraGroups = [ "wheel" "networkmanager" "video" ];
+    extraGroups = regular.extraGroups ++ [ "wheel" "networkmanager" ];
   };
-in
-{
-  users.users.druid = admin;
-
-  # Steam is installed only for this user.
-  users.users.steam = regular // {
-    packages = [ pkgs.steam ];
-  };
-
 }
