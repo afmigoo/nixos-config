@@ -30,7 +30,7 @@ if [ -z "$IMAGE_DIR" ]; then
 fi
 
 rotate() {
-    img=$(find "$IMAGE_DIR" -type f,l | shuf | head -n1)
+    img=$(find -L "$IMAGE_DIR" -type f | shuf | head -n1)
     [ -z "$img" ] && return
     pkill swaybg 2>/dev/null
     swaybg -i "$img" -m fill &
