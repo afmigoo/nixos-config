@@ -10,6 +10,7 @@
     ./modules/locale.nix
     ./modules/users.nix
     ./modules/desktop.nix
+    ./modules/desktop-files.nix
     ./modules/programs.nix
   ];
 

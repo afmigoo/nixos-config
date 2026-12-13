@@ -14,7 +14,7 @@ services:
       - -ec
       - |
         mkdir -p /work
-        cp -r /src/configuration.nix /src/modules /work/
+        cp -r /src/configuration.nix /src/modules /src/etc /work/
         # Use the real hardware config if present, otherwise a fake one.
         if [ -f /src/hardware-configuration.nix ]; then
           cp /src/hardware-configuration.nix /work/
