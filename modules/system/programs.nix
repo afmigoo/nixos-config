@@ -19,6 +19,7 @@
 
   environment.systemPackages = with pkgs; [
     htop
+    nvd
     opencode
     opentofu
     sops
