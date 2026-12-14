@@ -8,7 +8,7 @@
     ./locale.nix
     ./desktop.nix
     ./desktop-files.nix
-    ./programs.nix
+    ./programs
     ./unfree.nix
   ];
 }
