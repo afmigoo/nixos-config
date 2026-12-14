@@ -4,6 +4,7 @@
 {
   imports = [
     ./firefox.nix
+    ./happ
     ./neovim.nix
     ./tmux.nix
     ./wireshark.nix
