@@ -6,6 +6,7 @@
     ./firefox.nix
     ./neovim.nix
     ./tmux.nix
+    ./wireshark.nix
     ./zsh.nix
   ];
 
@@ -20,6 +21,7 @@
     yt-dlp
 
     # Network tools
+    apacheHttpd # ab (HTTP benchmark), htpasswd; the server is not started
     bmon # bandwidth monitor
     dnsutils # dig, nslookup
     nmap
