@@ -5,10 +5,10 @@
   imports = [
     ./firefox.nix
     ./neovim.nix
+    ./tmux.nix
     ./zsh.nix
   ];
 
-  programs.tmux.enable = true;
   programs.git.enable = true;
 
   environment.systemPackages = with pkgs; [
