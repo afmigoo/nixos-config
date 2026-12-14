@@ -16,6 +16,7 @@
   zlib,
   e2fsprogs,
   libgpg-error,
+  xkeyboard-config,
 }:
 
 # Happ proxy client, repackaged from the official .deb.
@@ -68,10 +69,11 @@ stdenv.mkDerivation rec {
     cp -r usr/share/applications usr/share/icons usr/share/mime $out/share/
 
     # Qt loads OpenSSL with dlopen at runtime, so autoPatchelf can't see it.
-    # Prefer native Wayland; fall back to X11.
+    # The bundled xkbcommon looks for keyboard layouts in Debian's
+    # /usr/share/X11/xkb. (Wayland vs X11 is chosen in Happ's own settings.)
     makeWrapper $out/opt/happ/bin/Happ $out/bin/happ \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]} \
-      --set-default QT_QPA_PLATFORM "wayland;xcb"
+      --set-default XKB_CONFIG_ROOT ${xkeyboard-config}/share/X11/xkb
     substituteInPlace $out/share/applications/Happ.desktop \
       --replace-fail "/opt/happ/bin/Happ" "$out/bin/happ"
 
