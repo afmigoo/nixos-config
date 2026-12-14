@@ -6,8 +6,7 @@
     ./boot.nix
     ./networking.nix
     ./locale.nix
-    ./desktop.nix
-    ./desktop-files.nix
+    ./desktop
     ./programs
     ./unfree.nix
   ];

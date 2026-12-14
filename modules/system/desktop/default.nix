@@ -1,0 +1,30 @@
+{ pkgs, ... }:
+
+# Sway desktop, the same for every user. Topics with real config get their own file.
+{
+  imports = [
+    ./sway.nix
+    ./login.nix
+    ./audio.nix
+    ./power.nix
+    ./thunar.nix
+    ./fonts.nix
+    ./files.nix
+  ];
+
+  # Programs used by the sway config, scripts and waybar
+  environment.systemPackages = with pkgs; [
+    swayidle
+    swaybg
+    mako
+    foot
+    fuzzel
+    waybar
+    autotiling
+    grim
+    slurp
+    swappy
+    jq
+    libnotify # notify-send
+  ];
+}
