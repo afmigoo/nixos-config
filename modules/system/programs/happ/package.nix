@@ -67,7 +67,11 @@ stdenv.mkDerivation rec {
     cp -r opt/happ $out/opt/
     cp -r usr/share/applications usr/share/icons usr/share/mime $out/share/
 
-    makeWrapper $out/opt/happ/bin/Happ $out/bin/happ
+    # Qt loads OpenSSL with dlopen at runtime, so autoPatchelf can't see it.
+    # Prefer native Wayland; fall back to X11.
+    makeWrapper $out/opt/happ/bin/Happ $out/bin/happ \
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]} \
+      --set-default QT_QPA_PLATFORM "wayland;xcb"
     substituteInPlace $out/share/applications/Happ.desktop \
       --replace-fail "/opt/happ/bin/Happ" "$out/bin/happ"
 
