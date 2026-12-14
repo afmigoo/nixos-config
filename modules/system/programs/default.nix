@@ -18,5 +18,14 @@
     opentofu
     sops
     yt-dlp
+
+    # Network tools
+    bmon # bandwidth monitor
+    dnsutils # dig, nslookup
+    nmap
+    siege # HTTP load testing
+    socat
+    tcpdump
+    traceroute
   ];
 }
