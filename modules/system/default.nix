@@ -9,5 +9,6 @@
     ./desktop
     ./programs
     ./unfree.nix
+    ./virtualisation.nix
   ];
 }

@@ -30,5 +30,13 @@
     socat
     tcpdump
     traceroute
+
+    # Desktop apps
+    chromium
+    discord
+    libreoffice
+    telegram-desktop
   ];
+
+  allowedUnfree = [ "discord" "discord-unwrapped" ];
 }
