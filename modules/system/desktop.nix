@@ -33,6 +33,20 @@
     };
   };
 
+  # Rotating wallpaper, one copy per logged-in user.
+  # Tied to the session: stops on logout instead of piling up.
+  systemd.user.services.rotating-bg = {
+    description = "Rotating sway wallpaper";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    path = with pkgs; [ bash swaybg findutils coreutils ];
+    serviceConfig = {
+      ExecStart = "/etc/sway/scripts/rotating-bg.sh";
+      Restart = "on-failure";
+    };
+  };
+
   # Audio: pamixer, wpctl and the waybar volume module need PipeWire
   security.rtkit.enable = true;
   services.pipewire = {

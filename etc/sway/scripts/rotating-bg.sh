@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 INTERVAL=60
-LOCKFILE="$XDG_RUNTIME_DIR/swaybg-rotate.pid"
 DIRS=(
     "$HOME/.local/share/backgrounds/enabled"
     "$HOME/.local/share/backgrounds"
@@ -9,12 +8,8 @@ DIRS=(
     "/etc/backgrounds/enabled"
 )
 
-# Exit if another instance is already running
-if [ -f "$LOCKFILE" ] && kill -0 "$(cat "$LOCKFILE")" 2>/dev/null; then
-    exit 0
-fi
-echo $$ > "$LOCKFILE"
-trap 'rm -f "$LOCKFILE"' EXIT
+# Runs as a systemd user service (see modules/system/desktop.nix),
+# which keeps one copy per user and stops it when sway exits.
 
 IMAGE_DIR=""
 for dir in "${DIRS[@]}"; do
@@ -29,11 +24,19 @@ if [ -z "$IMAGE_DIR" ]; then
     exit 1
 fi
 
+BG_PID=""
+
 rotate() {
     img=$(find -L "$IMAGE_DIR" -type f | shuf | head -n1)
     [ -z "$img" ] && return
-    pkill swaybg 2>/dev/null
+    old="$BG_PID"
     swaybg -i "$img" -m fill &
+    BG_PID=$!
+    # Stop the previous wallpaper only after the new one is up.
+    if [ -n "$old" ]; then
+        sleep 1
+        kill "$old" 2>/dev/null
+    fi
 }
 
 while true; do
