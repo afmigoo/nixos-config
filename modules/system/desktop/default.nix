@@ -11,6 +11,8 @@
     ./thunar.nix
     ./fonts.nix
     ./files.nix
+    ./mime.nix
+    ./user-dirs.nix
   ];
 
   # Programs used by the sway config, scripts and waybar
