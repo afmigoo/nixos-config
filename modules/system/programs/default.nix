@@ -37,6 +37,7 @@
     # CLI tools
     _7zz # 7zip, the command is 7zz
     claude-code
+    diceware # random passphrases
     fastfetch # system summary
     ffmpeg
     file # detects a file's real type
