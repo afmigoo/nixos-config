@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
   imports = [
@@ -7,7 +7,9 @@
 
     ./modules/system
     ./modules/users
-  ];
+  ]
+  # Optional: a separate private repo, cloned into modules/private.
+  ++ lib.optional (builtins.pathExists ./modules/private) ./modules/private;
 
   system.stateVersion = "26.11";
 }
