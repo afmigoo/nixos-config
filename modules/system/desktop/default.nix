@@ -26,5 +26,6 @@
     swappy
     jq
     libnotify # notify-send
+    adwaita-icon-theme # icons for GTK apps
   ];
 }
