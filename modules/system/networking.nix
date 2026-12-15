@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  networking.hostName = "nixos";
+  networking.hostName = "lenix";
   networking.networkmanager = {
     enable = true;
     plugins = [ pkgs.networkmanager-openvpn ];
