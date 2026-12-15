@@ -6,6 +6,7 @@
     ./sway.nix
     ./login.nix
     ./audio.nix
+    ./bluetooth.nix
     ./power.nix
     ./thunar.nix
     ./fonts.nix
