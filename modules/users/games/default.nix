@@ -6,6 +6,8 @@
     packages = with pkgs; [
       modrinth-app # Minecraft launcher with mods
       pcsx2 # PlayStation 2 emulator
+      (callPackage ./retroarch.nix { }) # PlayStation 1 emulator
+      (callPackage ./psxpackager.nix { }) # PlayStation 1 disc converter
     ];
   };
 

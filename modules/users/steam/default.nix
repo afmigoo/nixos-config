@@ -5,6 +5,7 @@
     # Installed only for steam.
     packages = with pkgs; [
       steam
+      gamescope # in a game's launch options: gamescope -f -- %command%
     ];
   };
 
