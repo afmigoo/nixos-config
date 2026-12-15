@@ -6,6 +6,7 @@
     ./firefox.nix
     ./happ
     ./neovim.nix
+    ./qbittorrent.nix
     ./tmux.nix
     ./wireshark.nix
     ./zsh.nix
@@ -46,10 +47,17 @@
     yq # jq for YAML
 
     # Desktop apps
+    cheese # webcam
     chromium
     discord
+    galculator
+    gimp
     libreoffice
+    obs-studio
+    remmina # remote desktop (RDP, VNC, SSH)
     telegram-desktop
+    vlc
+    vscodium # the command is codium
   ];
 
   allowedUnfree = [ "discord" "discord-unwrapped" ];
