@@ -14,4 +14,8 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
+  # Nix builds give way to the desktop. Doesn't cover `sudo nixos-rebuild`,
+  # which builds as root: use `sudo nice -n 10 nixos-rebuild switch`.
+  systemd.services.nix-daemon.serviceConfig.Nice = 10;
 }
