@@ -40,6 +40,7 @@
     ncdu
     pciutils # lspci
     shellcheck
+    sl # steam train for mistyped ls
     unzip
     usbutils # lsusb
     yq # jq for YAML
