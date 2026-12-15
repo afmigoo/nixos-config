@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   # `--config` forces the shared /etc/sway/config,
@@ -26,7 +26,14 @@ in
   services.greetd = {
     enable = true;
     settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --sessions ${sessions} --cmd '${swayCommand}'";
+      command = lib.concatStringsSep " " [
+        "${pkgs.tuigreet}/bin/tuigreet"
+        "--time"
+        "--remember"
+        "--greeting 'Penrose 512'"
+        "--sessions ${sessions}"
+        "--cmd '${swayCommand}'"
+      ];
       user = "greeter";
     };
   };
