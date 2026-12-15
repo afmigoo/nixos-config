@@ -4,6 +4,7 @@
 {
   imports = [
     ./firefox.nix
+    ./foreign.nix
     ./greeting
     ./happ
     ./neovim.nix
