@@ -20,16 +20,13 @@
     htop
     nvd
     opencode
-    opentofu
     sops
     yt-dlp
 
     # Network tools
-    apacheHttpd # ab (HTTP benchmark), htpasswd; the server is not started
     bmon # bandwidth monitor
     dnsutils # dig, nslookup
     nmap
-    siege # HTTP load testing
     socat
     tcpdump
     traceroute
@@ -37,7 +34,6 @@
     # CLI tools
     _7zz # 7zip, the command is 7zz
     claude-code
-    diceware # random passphrases
     fastfetch # system summary
     ffmpeg
     file # detects a file's real type
