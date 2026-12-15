@@ -68,4 +68,6 @@
   programs.fzf.keybindings = true;
 
   users.defaultUserShell = pkgs.zsh;
+  # Root keeps plain bash, so it still works if the zsh setup breaks.
+  users.users.root.shell = pkgs.bashInteractive;
 }
