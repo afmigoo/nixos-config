@@ -4,6 +4,7 @@
 {
   imports = [
     ./firefox.nix
+    ./greeting
     ./happ
     ./neovim.nix
     ./qbittorrent.nix
@@ -34,6 +35,8 @@
 
     # CLI tools
     _7zz # 7zip, the command is 7zz
+    claude-code
+    fastfetch # system summary
     ffmpeg
     file # detects a file's real type
     iotop # disk usage per process, needs sudo
@@ -60,5 +63,5 @@
     vscodium # the command is codium
   ];
 
-  allowedUnfree = [ "discord" "discord-unwrapped" ];
+  allowedUnfree = [ "claude-code" "discord" "discord-unwrapped" ];
 }
