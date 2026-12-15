@@ -5,6 +5,8 @@
   programs.zsh = {
     enable = true;
     histSize = 50000;
+    # Skip the first-run wizard shown to users without a ~/.zshrc.
+    shellInit = "zsh-newuser-install() { :; }";
     syntaxHighlighting.enable = true;
     # Grey suggestion while typing; Right accepts it, Ctrl+Right one word.
     autosuggestions = {
@@ -31,6 +33,7 @@
         bindkey '^[[1;5C' forward-word        # Ctrl+Right
         bindkey '^[[1;5D' backward-word       # Ctrl+Left
         bindkey '^H'      backward-kill-word  # Ctrl+Backspace
+        bindkey '^[[3;5~' kill-word           # Ctrl+Delete
 
         # Tab menu: highlighted selection, arrow keys, Shift+Tab goes back.
         zmodload zsh/complist
