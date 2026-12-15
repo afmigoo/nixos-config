@@ -8,6 +8,7 @@
     ./happ
     ./neovim.nix
     ./qbittorrent.nix
+    ./throne.nix
     ./tmux.nix
     ./wireshark.nix
     ./zsh.nix

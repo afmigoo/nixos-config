@@ -18,6 +18,14 @@
   };
   programs.virt-manager.enable = true;
 
+  # VirtualBox. Add `vboxusers` to a user's extraGroups for USB passthrough.
+  virtualisation.virtualbox.host.enable = true;
+
+  # KVM takes the CPU's virtualization only while one of its VMs runs, not
+  # from boot, so VirtualBox can use it too. Only one of them can run VMs
+  # at a time.
+  boot.kernelParams = [ "kvm.enable_virt_at_load=0" ];
+
   environment.systemPackages = with pkgs; [
     docker-compose
     vagrant
