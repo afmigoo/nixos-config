@@ -13,3 +13,7 @@ hardware-configuration.nix
 !/modules/users/druid/
 !/modules/users/steam/
 !/modules/users/games/
+
+# Local secrets
+/*.env
+/.env.*
