@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  # pamixer, wpctl and the waybar volume module need PipeWire
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;

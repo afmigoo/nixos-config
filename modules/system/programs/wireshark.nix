@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
-# Packet capture GUI. Capturing is allowed for members of the
-# `wireshark` group (dumpcap gets the needed capabilities);
-# add the group to a user's extraGroups to let them capture.
+# Capturing needs the `wireshark` group.
 {
   programs.wireshark = {
     enable = true;

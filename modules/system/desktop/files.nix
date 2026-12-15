@@ -1,7 +1,6 @@
 { lib, ... }:
 
 # Shared desktop config files, copied from the repo etc/ into /etc.
-# Every user gets the same files.
 {
   environment.etc = {
     "sway/config".source = ../../../etc/sway/config;
@@ -20,7 +19,6 @@
     "xdg/foot/foot.ini".source = ../../../etc/xdg/foot/foot.ini;
     "mako/config".source = ../../../etc/mako/config;
   }
-  # Wallpapers for rotating-bg.sh, only if the folder exists in the repo.
   // lib.optionalAttrs (builtins.pathExists ../../../etc/backgrounds) {
     "backgrounds".source = ../../../etc/backgrounds;
   };

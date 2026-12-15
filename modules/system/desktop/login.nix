@@ -22,7 +22,6 @@ let
   };
 in
 {
-  # greetd login manager. Starts sway unless another session is picked.
   services.greetd = {
     enable = true;
     settings.default_session = {
@@ -38,6 +37,6 @@ in
     };
   };
 
-  # Screen locker (also sets up PAM so it can check passwords)
+  # Screen locker
   programs.gtklock.enable = true;
 }

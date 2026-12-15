@@ -5,6 +5,6 @@
     thunar
   ];
 
-  # Thunar: trash, USB auto-mount, phones, network shares
+  # Trash, USB auto-mount, phones, network shares
   services.gvfs.enable = true;
 }
