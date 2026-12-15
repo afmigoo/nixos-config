@@ -11,8 +11,7 @@
   virtualisation.podman.enable = true;
 
   # VMs: libvirt + QEMU, with virtiofs for shared folders.
-  # Also the provider for Vagrant; install it once per user with
-  #   vagrant plugin install vagrant-libvirt
+  # Also the provider for Vagrant (its libvirt plugin is included).
   virtualisation.libvirtd = {
     enable = true;
     qemu.vhostUserPackages = [ pkgs.virtiofsd ];
