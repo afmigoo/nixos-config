@@ -31,6 +31,19 @@
     tcpdump
     traceroute
 
+    # CLI tools
+    _7zz # 7zip, the command is 7zz
+    ffmpeg
+    file # detects a file's real type
+    iotop # disk usage per process, needs sudo
+    lsof
+    ncdu
+    pciutils # lspci
+    shellcheck
+    unzip
+    usbutils # lsusb
+    yq # jq for YAML
+
     # Desktop apps
     chromium
     discord
