@@ -8,7 +8,7 @@ DIRS=(
     "/etc/backgrounds/enabled"
 )
 
-# Runs as a systemd user service (see modules/system/desktop.nix),
+# Runs as a systemd user service (see modules/system/desktop/sway.nix),
 # which keeps one copy per user and stops it when sway exits.
 
 IMAGE_DIR=""

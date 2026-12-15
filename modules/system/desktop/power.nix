@@ -8,9 +8,9 @@
   services.upower.enable = true;
   systemd.user.services.poweralertd = {
     description = "UPower notification daemon";
-    wantedBy = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
+    wantedBy = [ "sway-session.target" ];
+    partOf = [ "sway-session.target" ];
+    after = [ "sway-session.target" ];
     serviceConfig = {
       ExecStart = "${pkgs.poweralertd}/bin/poweralertd";
       Restart = "on-failure";
