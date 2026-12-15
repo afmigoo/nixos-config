@@ -22,7 +22,6 @@ input type:touchpad {
 # # Toggle between keyboard layouts. This example has the "us" and "gb"
 # # keyboard layouts, and uses Alt+Shift to toggle between them.
 input "type:keyboard" {
-    xkb_switch_layout next
     xkb_layout "us,ru"
     xkb_options "grp:alt_shift_toggle"
 }
