@@ -1,24 +1,68 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
+# zsh set up to feel like fish, while staying bash-compatible.
 {
   programs.zsh = {
     enable = true;
-    autosuggestions.enable = true;
+    histSize = 50000;
     syntaxHighlighting.enable = true;
-    # Bare zsh binds almost no special keys; map the usual ones.
-    interactiveShellInit = ''
-      bindkey -e
-      bindkey '^[[H'    beginning-of-line   # Home
-      bindkey '^[OH'    beginning-of-line
-      bindkey '^[[1~'   beginning-of-line   # Home (tmux)
-      bindkey '^[[F'    end-of-line         # End
-      bindkey '^[OF'    end-of-line
-      bindkey '^[[4~'   end-of-line         # End (tmux)
-      bindkey '^[[3~'   delete-char         # Delete
-      bindkey '^[[1;5C' forward-word        # Ctrl+Right
-      bindkey '^[[1;5D' backward-word       # Ctrl+Left
-      bindkey '^H'      backward-kill-word  # Ctrl+Backspace
-    '';
+    # Grey suggestion while typing; Right accepts it, Ctrl+Right one word.
+    autosuggestions = {
+      enable = true;
+      strategy = [ "history" "completion" ];
+    };
+
+    interactiveShellInit = lib.mkMerge [
+      # fzf: keep only Ctrl+R. Must be set before fzf loads.
+      (lib.mkBefore ''
+        FZF_CTRL_T_COMMAND=""
+        FZF_ALT_C_COMMAND=""
+      '')
+      ''
+        # Bare zsh binds almost no special keys; map the usual ones.
+        bindkey -e
+        bindkey '^[[H'    beginning-of-line   # Home
+        bindkey '^[OH'    beginning-of-line
+        bindkey '^[[1~'   beginning-of-line   # Home (tmux)
+        bindkey '^[[F'    end-of-line         # End
+        bindkey '^[OF'    end-of-line
+        bindkey '^[[4~'   end-of-line         # End (tmux)
+        bindkey '^[[3~'   delete-char         # Delete
+        bindkey '^[[1;5C' forward-word        # Ctrl+Right
+        bindkey '^[[1;5D' backward-word       # Ctrl+Left
+        bindkey '^H'      backward-kill-word  # Ctrl+Backspace
+
+        # Tab menu: highlighted selection, arrow keys, Shift+Tab goes back.
+        zmodload zsh/complist
+        zstyle ':completion:*' menu select
+        bindkey '^[[Z' reverse-menu-complete
+        bindkey -M menuselect '^[[Z' reverse-menu-complete
+        # Lowercase also matches uppercase, then match anywhere in the name.
+        zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' 'l:|=* r:|=*'
+        # File colors as in ls. Read late: LS_COLORS is set after this.
+        zstyle -e ':completion:*' list-colors 'reply=(''${(s.:.)LS_COLORS})'
+        # Group matches under headings.
+        zstyle ':completion:*' group-name ""
+        zstyle ':completion:*:descriptions' format '%F{yellow}%d%f'
+
+        setopt HIST_IGNORE_ALL_DUPS # keep only the newest copy of a command
+        setopt HIST_IGNORE_SPACE    # a leading space keeps it out of history
+        WORDCHARS=""                # word keys stop at / - . like in fish
+      ''
+      # Up/Down search history for the typed text.
+      # Must load after syntax highlighting, which uses mkAfter (1500).
+      (lib.mkOrder 1600 ''
+        source ${pkgs.zsh-history-substring-search}/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+        bindkey '^[[A' history-substring-search-up
+        bindkey '^[OA' history-substring-search-up
+        bindkey '^[[B' history-substring-search-down
+        bindkey '^[OB' history-substring-search-down
+      '')
+    ];
   };
+
+  # Ctrl+R: history list with search.
+  programs.fzf.keybindings = true;
+
   users.defaultUserShell = pkgs.zsh;
 }
