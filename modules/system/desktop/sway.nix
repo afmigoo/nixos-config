@@ -6,6 +6,9 @@
     wrapperFeatures.gtk = true;
   };
 
+  # Lets the screen sharing portal show its list of screens and windows.
+  systemd.user.services.xdg-desktop-portal-wlr.path = [ pkgs.fuzzel ];
+
   # User services here start and stop with sway-session.target, not the usual
   # graphical-session.target: that one can survive a logout (for example while
   # tmux runs), and then they don't come back on the next login.
