@@ -21,6 +21,7 @@
     htop
     nvd
     opencode
+    openssl
     sops
     yt-dlp
 
