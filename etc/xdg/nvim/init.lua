@@ -15,6 +15,7 @@ for _, name in ipairs({
   'telescope',
   'diffview',
   'markview',
+  'ansiblelogtree',
 }) do
   local ok, err = pcall(require, 'shared.plugins.' .. name)
   if not ok then

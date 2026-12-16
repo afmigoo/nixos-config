@@ -2,6 +2,19 @@
 
 # Shared config lives in ../../../etc/xdg/nvim and loads each user's
 # ~/.config/nvim/init.{lua,vim} at the end. Plugins are pinned by the channel.
+let
+  # Not in nixpkgs
+  ansiblelogtree-nvim = pkgs.vimUtils.buildVimPlugin rec {
+    pname = "ansiblelogtree.nvim";
+    version = "0.1.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "afmigoo";
+      repo = "ansiblelogtree.nvim";
+      tag = "v${version}";
+      hash = "sha256-x3kFx2Ze0spL0aG8+urudN8HGzBmnrzNIwwAqz1A1Co=";
+    };
+  };
+in
 {
   programs.neovim = {
     enable = true;
@@ -27,6 +40,7 @@
         plenary-nvim
         diffview-nvim
         markview-nvim
+        ansiblelogtree-nvim
       ];
     };
   };
