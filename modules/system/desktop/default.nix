@@ -21,6 +21,7 @@
     swaybg
     mako
     foot
+    xterm # fallback: keeps running when the foot server restarts
     fuzzel
     waybar
     autotiling
