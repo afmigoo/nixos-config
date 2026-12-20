@@ -57,8 +57,12 @@
     unitConfig.ConditionPathExists = "/sys/class/power_supply/BAT0/charge_control_end_threshold";
     serviceConfig.Type = "oneshot";
     script = ''
-      echo 80 > /sys/class/power_supply/BAT0/charge_control_end_threshold
-      echo 40 > /sys/class/power_supply/BAT0/charge_control_start_threshold
+      bat=/sys/class/power_supply/BAT0
+      echo 80 > $bat/charge_control_end_threshold
+      echo 40 > $bat/charge_control_start_threshold
+      if [ -w $bat/charge_types ]; then
+        echo Custom > $bat/charge_types
+      fi
     '';
   };
 
