@@ -1,60 +1,58 @@
+@define-color bg     #000000;
+@define-color fg     #ffffff;
+@define-color dim    #8a8a8a;
+@define-color faint  #4a4a4a;
+@define-color warn   #d1a35c;
+@define-color crit   #c4625a;
+@define-color good   #8fa88a;
+
 * {
-    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-family: "Intel One Mono", "Symbols Nerd Font", FontAwesome, monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 window#waybar {
-    background-color: rgba(43, 48, 59, 0.6);
-    border-bottom: 1px solid rgba(100, 114, 125, 0.3);
-    color: #c0caf5;
-    transition-property: background-color;
-    transition-duration: .5s;
+    background-color: @bg;
+    color: @fg;
 }
 
 window#waybar.hidden {
     opacity: 0.2;
 }
 
-button {
-    box-shadow: inset 0 -2px transparent;
-    border: none;
-    border-radius: 0;
+tooltip {
+    background: #000000;
+    border: 1px solid @faint;
+    border-radius: 4px;
 }
 
-button:hover {
-    background: inherit;
-    box-shadow: inset 0 -2px rgba(192, 202, 245, 0.5);
+tooltip label {
+    color: @fg;
 }
 
 /* ---------- workspaces ---------- */
 
-#workspaces {
-    margin: 0 4px;
-}
-
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
-}
-
 #workspaces button {
-    padding: 0 5px;
-    background-color: transparent;
-    color: #a9b1d6;
+    padding: 1px 6px 3px;
+    background: transparent;
+    color: @dim;
 }
 
 #workspaces button:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: transparent;
+    color: @fg;
 }
 
 #workspaces button.focused {
-    background-color: rgba(100, 114, 125, 0.5);
     color: #ffffff;
-    box-shadow: inset 0 -2px #7aa2f7;
 }
 
 #workspaces button.urgent {
-    background-color: rgba(235, 77, 75, 0.6);
-    color: #ffffff;
+    color: @crit;
 }
 
 /* ---------- all modules ---------- */
@@ -72,62 +70,94 @@ button:hover {
 #language,
 #battery,
 #clock,
+#disk,
+#bluetooth,
+#mpris,
+#privacy,
+#systemd-failed-units,
 #tray {
-    padding: 0 5px;
-    color: #a9b1d6;
-    background-color: transparent;
+    padding: 1px 4px 3px;
+    color: @fg;
+    background: transparent;
 }
 
-#pulseaudio:hover,
-#network:hover,
-#battery:hover,
-#clock:hover {
-    color: #ffffff;
+/* ---------- segments ---------- */
+
+#levels,
+#cpu-temp,
+#storage,
+#connect,
+#power,
+#time {
+    margin: 2px 0;
+    padding: 0 3px;
+    border: 1px solid #2e2e2e;
+    border-radius: 4px;
 }
 
 #language {
     min-width: 24px;
 }
 
+#mpris {
+    color: @dim;
+}
+
+#mpris.playing {
+    color: @fg;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @faint;
+}
+
+#privacy-item {
+    color: @warn;
+}
+
+#systemd-failed-units {
+    color: @crit;
+}
+
+#tray {
+    margin-right: 4px;
+}
+
+#idle_inhibitor {
+    color: @dim;
+}
+
 /* ---------- states ---------- */
 
 #mode {
-    color: #ffffff;
-    border-bottom: 2px solid #7aa2f7;
+    color: @fg;
 }
 
 #idle_inhibitor.activated {
-    color: #7aa2f7;
+    color: @fg;
 }
 
-#network.disconnected {
-    color: rgba(245, 60, 60, 0.7);
+#network.disconnected,
+#temperature.critical {
+    color: @crit;
 }
 
 #pulseaudio.muted {
-    color: rgba(169, 177, 214, 0.4);
+    color: @faint;
 }
 
 #battery.warning:not(.charging) {
-    color: #e0af68;
+    color: @warn;
 }
 
 #battery.critical:not(.charging) {
-    color: #f53c3c;
-    animation-name: blink;
-    animation-duration: 0.8s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-@keyframes blink {
-    to { color: rgba(245, 60, 60, 0.3); }
+    color: @crit;
 }
 
 #battery.charging,
 #battery.plugged {
-    color: #9ece6a;
+    color: @good;
 }
 
 /* ---------- tray ---------- */
@@ -138,5 +168,4 @@ button:hover {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    color: #f5c542;
 }
