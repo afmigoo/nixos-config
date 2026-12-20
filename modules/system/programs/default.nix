@@ -3,6 +3,7 @@
 # Installed for every user. Programs with real config get their own file.
 {
   imports = [
+    ./claude-code.nix
     ./firefox.nix
     ./foreign.nix
     ./greeting
@@ -35,7 +36,6 @@
 
     # CLI tools
     _7zz # 7zip, the command is 7zz
-    claude-code
     fastfetch # system summary
     ffmpeg
     file # detects a file's real type
