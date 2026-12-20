@@ -14,6 +14,24 @@
       strategy = [ "history" "completion" ];
     };
 
+    # Like fish's default prompt, on two lines:
+    #   user@host:~/dev/some/code/repo-name(main)
+    #   >
+    promptInit = ''
+      autoload -Uz vcs_info add-zsh-hook
+      zstyle ':vcs_info:*' enable git
+      zstyle ':vcs_info:git:*' formats '(%b)'
+      zstyle ':vcs_info:git:*' actionformats '(%b|%a)'
+
+      _prompt_precmd() {
+        vcs_info
+        # Escape % so odd branch names print as-is.
+        PROMPT="%F{green}%n%f@%m:%F{green}%~%f''${vcs_info_msg_0_//\%/%%}"
+        PROMPT+=$'\n%(?..%F{red}[%?]%f)%(!.#.>) '
+      }
+      add-zsh-hook precmd _prompt_precmd
+    '';
+
     interactiveShellInit = lib.mkMerge [
       # fzf: keep only Ctrl+R. Must be set before fzf loads.
       (lib.mkBefore ''
