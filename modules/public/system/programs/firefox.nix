@@ -21,6 +21,8 @@ in
       DisablePocket = true;
       DisableFirefoxAccounts = true;
       DisableAccounts = true;
+      PasswordManagerEnabled = false;
+      OfferToSaveLogins = false;
       DisableFirefoxScreenshots = true;
       OverrideFirstRunPage = "";
       OverridePostUpdatePage = "";
