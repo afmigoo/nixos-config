@@ -4,6 +4,7 @@
 {
   imports = [
     ./boot.nix
+    ./swap.nix
     ./networking.nix
     ./locale.nix
     ./desktop
