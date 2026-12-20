@@ -13,8 +13,11 @@ services:
       - sh
       - -ec
       - |
-        mkdir -p /work
-        cp -r /src/configuration.nix /src/modules /src/etc /work/
+        # Only this repo's modules/public: other repos cloned into modules/
+        # are left out, so the test checks the public config alone.
+        mkdir -p /work/modules
+        cp /src/configuration.nix /work/
+        cp -r /src/modules/public /work/modules/
         # Use the real hardware config if present, otherwise a fake one.
         if [ -f /src/hardware-configuration.nix ]; then
           cp /src/hardware-configuration.nix /work/

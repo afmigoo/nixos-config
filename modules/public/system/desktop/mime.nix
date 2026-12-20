@@ -1,7 +1,7 @@
 { lib, ... }:
 
 # Default apps, the same for every user. Without this the choice is
-# alphabetical: Chromium for links, Happ for JSON.
+# alphabetical: Chromium for links, the wrong app for JSON.
 let
   opens = app: types: lib.genAttrs types (_: app);
 in

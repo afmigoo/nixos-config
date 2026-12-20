@@ -1,5 +1,5 @@
 -- Shared config for every user, installed to /etc/xdg/nvim.
--- Plugins come from Nix (modules/system/programs/neovim.nix).
+-- Plugins come from Nix (modules/public/system/programs/neovim.nix).
 -- Lua modules live under lua/shared/ so a user's own lua/ can't shadow them.
 
 require('shared.options')

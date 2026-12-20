@@ -1,6 +1,6 @@
 { pkgs, ... }:
 
-# Shared config lives in ../../../etc/xdg/nvim and loads each user's
+# Shared config lives in ../../etc/xdg/nvim and loads each user's
 # ~/.config/nvim/init.{lua,vim} at the end. Plugins are pinned by the channel.
 let
   # Not in nixpkgs
@@ -45,7 +45,7 @@ in
     };
   };
 
-  environment.etc."xdg/nvim".source = ../../../etc/xdg/nvim;
+  environment.etc."xdg/nvim".source = ../../etc/xdg/nvim;
 
   # Used by telescope (grep, files) and the + clipboard register
   environment.systemPackages = with pkgs; [

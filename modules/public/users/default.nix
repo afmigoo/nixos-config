@@ -1,6 +1,6 @@
 { ... }:
 
-# Loads every user folder here, including git-ignored private ones.
+# Loads every user folder here. Other repos in modules/ have their own users/.
 let
   entries = builtins.readDir ./.;
   isUserDir = name: entries.${name} == "directory" && name != "shared";
