@@ -33,7 +33,7 @@
       _prompt_precmd() {
         vcs_info
         # Escape % so odd branch names print as-is.
-        PROMPT="%F{red}%n%f@%m:%~''${vcs_info_msg_0_//\%/%%}"
+        PROMPT="%F{blue}%n%f@%m:%~''${vcs_info_msg_0_//\%/%%}"
         PROMPT+=$'\n%(?..%F{red}[%?]%f)%(!.#.>) '
       }
       add-zsh-hook precmd _prompt_precmd
