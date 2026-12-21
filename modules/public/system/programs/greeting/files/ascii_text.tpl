@@ -11,7 +11,7 @@ Gestell        : LSTR (PIONIER)[0m
 Manipulator    : D-14 Arme (5-FNG)[0m 
 Lokomotor      : D-12 Beine (KMPKT)[0m 
 Persona        : ELSTER[0m 
-Schnittstelle  : ${WM_TEXT}-${WM_VERSION}[0m 
+Schnittstelle  : ${WM_TEXT}[0m 
 
 
  476-06-84-RPK-454-LSTR-SYS-AN[0m 
