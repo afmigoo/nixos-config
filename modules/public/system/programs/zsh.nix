@@ -7,7 +7,14 @@
     histSize = 50000;
     # Skip the first-run wizard shown to users without a ~/.zshrc.
     shellInit = "zsh-newuser-install() { :; }";
-    syntaxHighlighting.enable = true;
+    syntaxHighlighting = {
+      enable = true;
+      styles = {
+        arg0 = "fg=blue";
+        suffix-alias = "fg=blue,underline";
+        autodirectory = "fg=blue,underline";
+      };
+    };
     # Grey suggestion while typing; Right accepts it, Ctrl+Right one word.
     autosuggestions = {
       enable = true;
@@ -26,7 +33,7 @@
       _prompt_precmd() {
         vcs_info
         # Escape % so odd branch names print as-is.
-        PROMPT="%F{red}%n%f@%m:%F{red}%~%f''${vcs_info_msg_0_//\%/%%}"
+        PROMPT="%F{red}%n%f@%m:%~''${vcs_info_msg_0_//\%/%%}"
         PROMPT+=$'\n%(?..%F{red}[%?]%f)%(!.#.>) '
       }
       add-zsh-hook precmd _prompt_precmd
