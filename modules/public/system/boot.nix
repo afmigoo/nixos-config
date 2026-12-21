@@ -21,5 +21,6 @@
 
   # Nix builds give way to the desktop. Doesn't cover `sudo nixos-rebuild`,
   # which builds as root.
-  systemd.services.nix-daemon.serviceConfig.Nice = 10;
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
 }

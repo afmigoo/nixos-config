@@ -1,9 +1,13 @@
-{ presets, pkgs, ... }:
+{ config, presets, pkgs, ... }:
 
+let
+  steam = config.programs.steam.package;
+in
 {
   users.users.games = presets.regular // {
     packages = with pkgs; [
       steam
+      steam.run
       gamescope
       modrinth-app
       pcsx2 # PlayStation 2 emulator
@@ -19,8 +23,8 @@
     "modrinth-app-unwrapped"
   ];
 
-  # Most Steam games need 32-bit graphics drivers
+  # What programs.steam.enable sets, without installing Steam for every user
+  programs.steam.extraPackages = config.programs.steam.fontPackages;
   hardware.graphics.enable32Bit = true;
-  # Access to controllers and VR headsets
   hardware.steam-hardware.enable = true;
 }
