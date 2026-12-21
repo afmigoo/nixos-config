@@ -14,6 +14,6 @@
   # No tray icon: waybar's bluetooth module shows the state
   programs.dconf.enable = true;
   programs.dconf.profiles.user.databases = [{
-    settings."org/blueman/general".plugin-list = [ "!StatusIcon" ];
+    settings."org/blueman/general".plugin-list = [ "!StatusIcon" "!ShowConnected" ];
   }];
 }
