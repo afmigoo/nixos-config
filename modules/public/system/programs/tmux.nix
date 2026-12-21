@@ -34,6 +34,9 @@
       set -g base-index 1
       setw -g pane-base-index 1
       set -g renumber-windows on
+
+      set -g status-style "bg=blue,fg=black"
+      set -g pane-active-border-style "fg=blue"
     '';
   };
 }
