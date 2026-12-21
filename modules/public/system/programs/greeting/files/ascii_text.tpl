@@ -4,7 +4,7 @@ L[31m* [37m KERNEL ${KERNEL_V} REPLIKA-BETRIEBSYSTEM[0m
 Generation [31m5 [37m LANDVERMESSUNGS-/SHIFF-TECHNIKER REPLIKA[0m 
 Chipset Model: ⌜Kasasagi⌟[0m 
 
-Starte L[31m* [37m${LAPTOP_MODEL} GNU/Linux System...[0m 
+Starte L[31m* [37m${OS_NAME} System...[0m 
 
 MEM TEST ⌜512 R⌟ ... ${RAM_TOTAL} kB [34mOK[0m 
 Gestell        : LSTR (PIONIER)[0m 
