@@ -5,7 +5,7 @@ set $mod Mod4
 set $term footclient
 
 # Application launcher
-set $launcher fuzzel
+set $launcher /etc/sway/scripts/menu.sh rofi -show drun -theme /etc/xdg/rofi/lstr.rasi
 
 # Power Menu
 set $powermenu /etc/sway/scripts/power_menu.sh

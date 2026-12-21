@@ -16,6 +16,7 @@
     "sway/scripts".source = ../../etc/sway/scripts;
 
     "xdg/waybar".source = ../../etc/xdg/waybar;
+    "xdg/rofi".source = ../../etc/xdg/rofi;
     "xdg/fuzzel/fuzzel.ini".source = ../../etc/xdg/fuzzel/fuzzel.ini;
     "xdg/foot/foot.ini".source = ../../etc/xdg/foot/foot.ini;
     "mako/config".source = ../../etc/mako/config;

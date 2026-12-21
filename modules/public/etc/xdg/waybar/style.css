@@ -1,9 +1,11 @@
-@define-color bg     #000000;
-@define-color fg     #ffffff;
-@define-color dim    #8a8a8a;
-@define-color faint  #4a4a4a;
-@define-color warn   #d1a35c;
-@define-color crit   #c4625a;
+@define-color bg     #0a0605;
+@define-color fg     #f2e6d8;
+@define-color dim    #8a7466;
+@define-color faint  #4a3328;
+@define-color line   #3a1e15;
+@define-color accent #ea5a20;
+@define-color warn   #e8a33c;
+@define-color crit   #c4241b;
 @define-color good   #8fa88a;
 
 * {
@@ -18,6 +20,7 @@
 window#waybar {
     background-color: @bg;
     color: @fg;
+    border-bottom: 1px solid @line;
 }
 
 window#waybar.hidden {
@@ -25,9 +28,8 @@ window#waybar.hidden {
 }
 
 tooltip {
-    background: #000000;
-    border: 1px solid @faint;
-    border-radius: 4px;
+    background: @bg;
+    border: 1px solid @accent;
 }
 
 tooltip label {
@@ -36,23 +38,30 @@ tooltip label {
 
 /* ---------- workspaces ---------- */
 
+#workspaces {
+    margin: 2px 0 2px 2px;
+    border: 1px solid @line;
+}
+
 #workspaces button {
-    padding: 1px 6px 3px;
+    padding: 0 6px 1px;
     background: transparent;
     color: @dim;
 }
 
 #workspaces button:hover {
-    background: transparent;
+    background: @line;
     color: @fg;
 }
 
 #workspaces button.focused {
-    color: #ffffff;
+    background: @accent;
+    color: @bg;
 }
 
 #workspaces button.urgent {
-    color: @crit;
+    background: @crit;
+    color: @fg;
 }
 
 /* ---------- all modules ---------- */
@@ -90,13 +99,34 @@ tooltip label {
 #power,
 #time {
     margin: 2px 0;
-    padding: 0 3px;
-    border: 1px solid #2e2e2e;
-    border-radius: 4px;
+    padding: 2px 4px 1px 4px;
+    background-repeat: no-repeat;
+    background-position: right bottom, left top, left top, left bottom, right top;
+    background-size: 7px 7px, 100% 2px, 1px 100%, 100% 1px, 1px 100%;
+    background-image:
+        linear-gradient(to bottom right, transparent 45%, @line 45%, @line 55%, @bg 55%),
+        linear-gradient(@faint, @faint),
+        linear-gradient(@line, @line),
+        linear-gradient(@line, @line),
+        linear-gradient(@line, @line);
+}
+
+#time {
+    background-image:
+        linear-gradient(to bottom right, transparent 45%, @accent 45%, @accent 55%, @bg 55%),
+        linear-gradient(@accent, @accent),
+        linear-gradient(@accent, @accent),
+        linear-gradient(@accent, @accent),
+        linear-gradient(@accent, @accent);
+}
+
+#clock {
+    color: @accent;
 }
 
 #language {
     min-width: 24px;
+    color: @dim;
 }
 
 #mpris {
@@ -131,11 +161,13 @@ tooltip label {
 /* ---------- states ---------- */
 
 #mode {
-    color: @fg;
+    margin: 2px 4px;
+    background: @accent;
+    color: @bg;
 }
 
 #idle_inhibitor.activated {
-    color: @fg;
+    color: @accent;
 }
 
 #network.disconnected,
@@ -152,7 +184,8 @@ tooltip label {
 }
 
 #battery.critical:not(.charging) {
-    color: @crit;
+    background: @crit;
+    color: @fg;
 }
 
 #battery.charging,

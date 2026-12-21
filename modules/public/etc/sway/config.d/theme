@@ -3,13 +3,10 @@ gaps inner 2
 gaps outer 0
 
 # Hide titlebar on windows:
-default_border pixel 1
+default_border pixel 2
 
 # Default Font
 font pango:Noto Sans Regular 10
-
-# Thin borders:
-smart_borders on
 
 # Wallpaper: rotating-bg.sh runs as a systemd user service
 # (modules/public/system/desktop/sway.nix), started and stopped with the session.
@@ -19,15 +16,15 @@ for_window [shell="xdg_shell"] title_format "%title (%app_id)"
 for_window [shell="x_wayland"] title_format "%class - %title"
 
 # class                 border  bground text    indicator child_border
-client.focused          #8C8C8C #1A1A1A #E6E6E6 #8C8C8C   #8C8C8C
-client.focused_inactive #2E2E2E #1A1A1A #9A9A9A #2E2E2E   #2E2E2E
-client.unfocused        #222222 #141414 #6E6E6E #222222   #222222
-client.urgent           #C4625A #C4625A #F0F0F0 #C4625A   #C4625A
-client.placeholder      #141414 #141414 #9A9A9A #141414   #141414
-client.background       #141414
+client.focused          #EA5A20 #1A0E0A #F2E6D8 #FF8A4C   #EA5A20
+client.focused_inactive #4A2418 #140B08 #9A8578 #4A2418   #4A2418
+client.unfocused        #2A1712 #0E0807 #6E5E54 #2A1712   #2A1712
+client.urgent           #C4241B #C4241B #F2E6D8 #C4241B   #C4241B
+client.placeholder      #0E0807 #0E0807 #9A8578 #0E0807   #0E0807
+client.background       #0E0807
 
 # SwayFX effects
-corner_radius 4
+corner_radius 0
 blur enable
 blur_passes 2
 blur_radius 1

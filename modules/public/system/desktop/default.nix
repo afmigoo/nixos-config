@@ -23,6 +23,7 @@
     foot
     xterm # fallback: keeps running when the foot server restarts
     fuzzel
+    (rofi.override { rofi-unwrapped = rofi-unwrapped.override { x11Support = false; }; })
     waybar
     autotiling
     grim
