@@ -1,36 +1,25 @@
-{ pkgs, ... }:
+{ ... }:
 
-# Sway desktop, the same for every user. Topics with real config get their own file.
+# Sway desktop, the same for every user. The look, sway config, bar and menus
+# come from the rice; this machine adds input and outputs.
 {
   imports = [
-    ./sway.nix
-    ./login.nix
+    (builtins.fetchTarball {
+      url = "https://github.com/afmigoo/nixos-signalis-sway/archive/v0.1.0.tar.gz";
+      sha256 = "02jjxk156flmw27kkiav8mz9qgd1g4y17sykzgsdwz5ahaxm384c";
+    })
     ./audio.nix
     ./bluetooth.nix
     ./power.nix
     ./thunar.nix
-    ./fonts.nix
-    ./files.nix
     ./mime.nix
     ./user-dirs.nix
   ];
 
-  # Programs used by the sway config, scripts and waybar
-  environment.systemPackages = with pkgs; [
-    swayidle
-    swaybg
-    mako
-    foot
-    xterm # fallback: keeps running when the foot server restarts
-    fuzzel
-    (rofi.override { rofi-unwrapped = rofi-unwrapped.override { x11Support = false; }; })
-    waybar
-    autotiling
-    grim
-    slurp
-    swappy
-    jq
-    libnotify # notify-send
-    adwaita-icon-theme # icons for GTK apps
-  ];
+  environment.etc = {
+    "sway/config.d/input".source = ../../etc/sway/config.d/input;
+    "sway/config.d/output".source = ../../etc/sway/config.d/output;
+  };
+
+  signalis.wallpapers = [ ../../etc/backgrounds ];
 }

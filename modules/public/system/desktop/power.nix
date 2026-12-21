@@ -17,10 +17,6 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    brightnessctl # brightness keys
-  ];
-
   # Balanced on the charger, power saver on battery. Acts only when the charger
   # state changes, so a profile picked by hand stays until then.
   systemd.services.power-profile-switch = {
