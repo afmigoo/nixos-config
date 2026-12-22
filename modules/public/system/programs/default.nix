@@ -6,6 +6,7 @@
     ./claude-code.nix
     ./firefox.nix
     ./foreign.nix
+    ./gpg.nix
     ./greeting
     ./neovim.nix
     ./qbittorrent.nix
