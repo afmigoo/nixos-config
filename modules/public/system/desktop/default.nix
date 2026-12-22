@@ -5,8 +5,8 @@
 {
   imports = [
     (builtins.fetchTarball {
-      url = "https://github.com/afmigoo/nixos-signalis-sway/archive/v0.1.1.tar.gz";
-      sha256 = "0yfb2761x4zp0gx2mqn2h3kwdl6w6hnvky51wsv4fqiwqbimsp38";
+      url = "https://github.com/afmigoo/nixos-signalis-sway/archive/v0.2.0.tar.gz";
+      sha256 = "0xprrhwg9rh6fkrq33n0j791lmz5v1bxh0cdjdvfxyrb09p3dbdj";
     })
     ./audio.nix
     ./bluetooth.nix
